@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.pos.HelloController"
+      style="-fx-background-color: #F0F2F5;"
+      prefWidth="1150" prefHeight="760">
+
+
+    <VBox prefWidth="210" minWidth="210" maxWidth="210"
+          style="-fx-background-color: #FFFFFF;
+                 -fx-effect: dropshadow(gaussian, #C0C8D0, 10, 0, 3, 0);">
+        <VBox style="-fx-background-color: #1C1C2E; -fx-padding: 10 8 0 8;"
+              alignment="CENTER" spacing="0">
+            <StackPane style="-fx-background-color: #1C1C2E; -fx-padding: 8 6 6 6;">
+                <ImageView fx:id="logoImageView"
+                           fitWidth="190" fitHeight="114"
+                           preserveRatio="true"
+                           style="-fx-effect: dropshadow(gaussian,#000000,8,0,0,2);"/>
+            </StackPane>
+            <VBox alignment="CENTER" spacing="2"
+                  style="-fx-background-color: #16162A; -fx-padding: 6 8 4 8;">
+                <Label text="STHANDO"
+                       style="-fx-font-family: 'Georgia'; -fx-font-size: 15px;
+                              -fx-font-weight: bold; -fx-text-fill: #F5C842;
+                              -fx-effect: dropshadow(gaussian,#C8962A,4,0,0,1);"/>
+                <Label text="R E S T A U R A N T"
+                       style="-fx-font-family: 'Georgia'; -fx-font-size: 7px;
+                              -fx-text-fill: #C8A020; -fx-letter-spacing: 2px;"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="4"
+                  style="-fx-background-color: #13131F;
+                         -fx-padding: 6 8 8 8;
+                         -fx-border-color: #C8A020;
+                         -fx-border-width: 1 0 0 0;">
+                <Label text="Where Every Meal Tells a Story"
+                       style="-fx-font-family: 'Georgia'; -fx-font-size: 9px;
+                              -fx-font-style: italic; -fx-text-fill: #F5C842;
+                              -fx-opacity: 0.88;"/>
+                <HBox alignment="CENTER" spacing="5"
+                      style="-fx-background-color: #0E3D3A; -fx-background-radius: 20;
+                             -fx-padding: 3 10 3 10;">
+                    <Label text="◈" style="-fx-font-size: 6px; -fx-text-fill: #2EC4B6;"/>
+                    <Label text="POINT  OF  SALE"
+                           style="-fx-font-size: 6px; -fx-text-fill: #2EC4B6;
+                                  -fx-letter-spacing: 2px; -fx-font-weight: bold;"/>
+                    <Label text="◈" style="-fx-font-size: 6px; -fx-text-fill: #2EC4B6;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+        <VBox alignment="CENTER"
+              style="-fx-background-color: #F8F9FA; -fx-padding: 8 12 8 12;
+                     -fx-border-color: #E0E4E8; -fx-border-width: 0 0 1 0;" spacing="1">
+            <Label fx:id="dateLabel" text="— / — / —"
+                   style="-fx-font-family: 'Courier New'; -fx-font-size: 11px;
+                          -fx-text-fill: #2C3E50; -fx-font-weight: bold;"/>
+            <Label fx:id="timeLabel" text="--:--:--"
+                   style="-fx-font-family: 'Courier New'; -fx-font-size: 20px;
+                          -fx-text-fill: #2C3E50; -fx-font-weight: bold;"/>
+            <Label fx:id="dayLabel" text="---"
+                   style="-fx-font-size: 9px; -fx-text-fill: #95A5A6; -fx-letter-spacing: 1px;"/>
+        </VBox>
+        <VBox style="-fx-background-color: #FFFFFF; -fx-padding: 8 12 8 12;
+                     -fx-border-color: #E0E4E8; -fx-border-width: 0 0 1 0;" spacing="4">
+            <Label text="ORDER SUMMARY"
+                   style="-fx-font-size: 8px; -fx-text-fill: #95A5A6;
+                          -fx-letter-spacing: 2px; -fx-font-weight: bold;"/>
+            <Separator style="-fx-opacity: 0.3;"/>
+            <Label fx:id="orderSummaryLabel" text="No items selected"
+                   style="-fx-font-size: 10px; -fx-text-fill: #555F6B; -fx-wrap-text: true;"
+                   prefWidth="186"/>
+        </VBox>
+        <VBox VBox.vgrow="ALWAYS"
+              style="-fx-background-color: #FFFFFF; -fx-padding: 8 12 8 12;" spacing="4">
+            <Label text="TRANSACTION LOG"
+                   style="-fx-font-size: 8px; -fx-text-fill: #95A5A6;
+                          -fx-letter-spacing: 2px; -fx-font-weight: bold;"/>
+            <Separator style="-fx-opacity: 0.3;"/>
+            <TextArea fx:id="logArea" editable="false" VBox.vgrow="ALWAYS"
+                      style="-fx-control-inner-background: #F4FBF9;
+                             -fx-text-fill: #1A6B52; -fx-font-family: 'Courier New';
+                             -fx-font-size: 8px; -fx-background-color: #F4FBF9;
+                             -fx-background-radius: 6; -fx-border-color: #B2DDD4;
+                             -fx-border-radius: 6; -fx-padding: 5;"
+                      wrapText="true"/>
+        </VBox>
+        <VBox style="-fx-padding: 8 12 12 12; -fx-background-color: #FFFFFF;
+                     -fx-border-color: #E0E4E8; -fx-border-width: 1 0 0 0;">
+            <Button fx:id="exitButton" text="⏻  EXIT SYSTEM"
+                    onAction="#exitApp" maxWidth="Infinity"
+                    style="-fx-background-color: #FDF2F2; -fx-text-fill: #C0392B;
+                           -fx-font-weight: bold; -fx-font-size: 11px;
+                           -fx-background-radius: 7; -fx-border-color: #F5C6C6;
+                           -fx-border-radius: 7; -fx-padding: 8 0 8 0; -fx-cursor: hand;"/>
+        </VBox>
+    </VBox>
+
+
+    <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: #F0F2F5;">
+        <HBox style="-fx-background-color: #2C3E50; -fx-padding: 12 24 12 24;"
+              spacing="16" alignment="CENTER_LEFT">
+            <Label text="NEW ORDER"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+            <Label text="—" style="-fx-text-fill: #95A5A6; -fx-font-size: 14px;"/>
+            <Label fx:id="orderIdLabel" text="TXN #0001"
+                   style="-fx-font-family: 'Courier New'; -fx-font-size: 13px;
+                          -fx-text-fill: #F5C842;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Sthando Restaurant"
+                   style="-fx-font-family: 'Georgia'; -fx-font-size: 12px;
+                          -fx-text-fill: #95A5A6; -fx-font-style: italic;"/>
+        </HBox>
+        <StackPane VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: #F0F2F5; -fx-padding: 14 20 8 20;"
+                   alignment="CENTER">
+            <HBox spacing="12" alignment="TOP_CENTER" maxWidth="880">
+                <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="425">
+
+                    <VBox style="-fx-background-color: #FFFFFF; -fx-background-radius: 10;
+                                 -fx-border-color: #DCE0E5; -fx-border-radius: 10;
+                                 -fx-padding: 12;
+                                 -fx-effect: dropshadow(gaussian, #C8CDD4, 4, 0, 0, 1);"
+                          spacing="7">
+                        <HBox spacing="6" alignment="CENTER_LEFT"
+                              style="-fx-background-color: #F7F3E3;
+                                     -fx-background-radius: 6; -fx-padding: 5 8 5 8;">
+                            <Label text="🍲" style="-fx-font-size: 15px;"/>
+                            <Label text="BASOTHO DISHES"
+                                   style="-fx-font-size: 10px; -fx-font-weight: bold;
+                                          -fx-text-fill: #7D5A00; -fx-letter-spacing: 1.5px;"/>
+                        </HBox>
+                        <Separator style="-fx-opacity: 0.2;"/>
+                        <CheckBox fx:id="papStewMoroho">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Papa + Stew + Moroho"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 25.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </CheckBox>
+                        <CheckBox fx:id="papPorkMoroho">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Papa + Pork + Moroho"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 28.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </CheckBox>
+                        <CheckBox fx:id="libete">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Libete"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 15.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </CheckBox>
+                        <CheckBox fx:id="likahare">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Likahare"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 15.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </CheckBox>
+                        <CheckBox fx:id="papaMalane">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Papa + Malane"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 20.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </CheckBox>
+                        <CheckBox fx:id="papChickenMoroho">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Papa + Chicken + Moroho"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 30.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </CheckBox>
+                    </VBox>
+
+                    <VBox style="-fx-background-color: #FFFFFF; -fx-background-radius: 10;
+                                 -fx-border-color: #DCE0E5; -fx-border-radius: 10;
+                                 -fx-padding: 12;
+                                 -fx-effect: dropshadow(gaussian, #C8CDD4, 4, 0, 0, 1);"
+                          spacing="7">
+                        <HBox spacing="6" alignment="CENTER_LEFT"
+                              style="-fx-background-color: #EEF6FF;
+                                     -fx-background-radius: 6; -fx-padding: 5 8 5 8;">
+                            <Label text="🥟" style="-fx-font-size: 15px;"/>
+                            <Label text="APPETIZERS"
+                                   style="-fx-font-size: 10px; -fx-font-weight: bold;
+                                          -fx-text-fill: #1A4A7A; -fx-letter-spacing: 1.5px;"/>
+                        </HBox>
+                        <Separator style="-fx-opacity: 0.2;"/>
+                        <CheckBox fx:id="whiteCheese">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="White Cheese"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 12.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </CheckBox>
+                        <CheckBox fx:id="cheeseBaconPotato">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Cheese Bacon Potato"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 18.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </CheckBox>
+                        <CheckBox fx:id="springRoll">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Spring Roll"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 12.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </CheckBox>
+                    </VBox>
+                </VBox>
+                <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="425">
+                    <VBox style="-fx-background-color: #FFFFFF; -fx-background-radius: 10;
+                                 -fx-border-color: #DCE0E5; -fx-border-radius: 10;
+                                 -fx-padding: 12;
+                                 -fx-effect: dropshadow(gaussian, #C8CDD4, 4, 0, 0, 1);"
+                          spacing="7">
+                        <HBox spacing="6" alignment="CENTER_LEFT"
+                              style="-fx-background-color: #FEF0F6;
+                                     -fx-background-radius: 6; -fx-padding: 5 8 5 8;">
+                            <Label text="🍰" style="-fx-font-size: 15px;"/>
+                            <Label text="DESSERTS"
+                                   style="-fx-font-size: 10px; -fx-font-weight: bold;
+                                          -fx-text-fill: #7A1A4A; -fx-letter-spacing: 1.5px;"/>
+                        </HBox>
+                        <Separator style="-fx-opacity: 0.2;"/>
+                        <RadioButton fx:id="malvaPudding">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Malva Pudding"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 7.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </RadioButton>
+                        <RadioButton fx:id="fruitSalad">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Fruit Salad"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 6.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </RadioButton>
+                        <RadioButton fx:id="cake">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Cake"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 10.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </RadioButton>
+                        <RadioButton fx:id="iceCream">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Ice Cream"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 8.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </RadioButton>
+                        <RadioButton fx:id="custard">
+                            <graphic><HBox prefWidth="370" alignment="CENTER_LEFT">
+                                <Label text="Custard"
+                                       style="-fx-text-fill:#2C3E50;-fx-font-size:12px;"
+                                       HBox.hgrow="ALWAYS"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="M 6.00"
+                                       style="-fx-text-fill:#27AE60;-fx-font-family:'Courier New';
+                                              -fx-font-size:11px;-fx-font-weight:bold;"/>
+                            </HBox></graphic>
+                        </RadioButton>
+                    </VBox>
+
+                    <VBox style="-fx-background-color: #FFFFFF; -fx-background-radius: 10;
+                                 -fx-border-color: #DCE0E5; -fx-border-radius: 10;
+                                 -fx-padding: 12;
+                                 -fx-effect: dropshadow(gaussian, #C8CDD4, 4, 0, 0, 1);"
+                          spacing="7">
+                        <HBox spacing="6" alignment="CENTER_LEFT"
+                              style="-fx-background-color: #EAF7F0;
+                                     -fx-background-radius: 6; -fx-padding: 5 8 5 8;">
+                            <Label text="🥤" style="-fx-font-size: 15px;"/>
+                            <Label text="DRINKS"
+                                   style="-fx-font-size: 10px; -fx-font-weight: bold;
+                                          -fx-text-fill: #0E5A3A; -fx-letter-spacing: 1.5px;"/>
+                        </HBox>
+                        <Separator style="-fx-opacity: 0.2;"/>
+                        <ComboBox fx:id="drinksCombo" maxWidth="Infinity"
+                                  style="-fx-background-color: #F8F9FA; -fx-text-fill: #2C3E50;
+                                         -fx-font-size: 12px; -fx-background-radius: 7;
+                                         -fx-border-color: #DCE0E5; -fx-border-radius: 7;
+                                         -fx-padding: 5;"/>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </StackPane>
+
+
+        <StackPane style="-fx-background-color: #FFFFFF;
+                          -fx-border-color: #DCE0E5; -fx-border-width: 1 0 0 0;"
+                   alignment="CENTER">
+            <HBox spacing="12" alignment="CENTER"
+                  style="-fx-padding: 14 20 14 20;" maxWidth="880">
+
+                <VBox spacing="3" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color:#F0F2F5;-fx-background-radius:9;
+                             -fx-border-color:#DCE0E5;-fx-border-radius:9;
+                             -fx-padding:10 14 10 14;">
+                    <Label text="TOTAL AMOUNT"
+                           style="-fx-font-size:8px;-fx-text-fill:#95A5A6;
+                                  -fx-letter-spacing:1.5px;-fx-font-weight:bold;"/>
+                    <Label fx:id="totalLabel" text="M 0.00"
+                           style="-fx-font-family:'Courier New';-fx-font-size:24px;
+                                  -fx-font-weight:bold;-fx-text-fill:#2C3E50;"/>
+                </VBox>
+
+                <VBox spacing="3" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color:#F0F2F5;-fx-background-radius:9;
+                             -fx-border-color:#DCE0E5;-fx-border-radius:9;
+                             -fx-padding:10 14 10 14;">
+                    <Label text="CASH PAID"
+                           style="-fx-font-size:8px;-fx-text-fill:#95A5A6;
+                                  -fx-letter-spacing:1.5px;-fx-font-weight:bold;"/>
+                    <TextField fx:id="cashPaidField" promptText="0.00"
+                               style="-fx-background-color:#FFFFFF;-fx-text-fill:#2C3E50;
+                                      -fx-font-family:'Courier New';-fx-font-size:20px;
+                                      -fx-font-weight:bold;-fx-background-radius:5;
+                                      -fx-border-color:#BDC3C7;-fx-border-radius:5;
+                                      -fx-padding:3 8 3 8;-fx-prompt-text-fill:#BDC3C7;"/>
+                </VBox>
+
+                <VBox spacing="3" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color:#F0F2F5;-fx-background-radius:9;
+                             -fx-border-color:#DCE0E5;-fx-border-radius:9;
+                             -fx-padding:10 14 10 14;">
+                    <Label text="CHANGE"
+                           style="-fx-font-size:8px;-fx-text-fill:#95A5A6;
+                                  -fx-letter-spacing:1.5px;-fx-font-weight:bold;"/>
+                    <Label fx:id="changeLabel" text="M 0.00"
+                           style="-fx-font-family:'Courier New';-fx-font-size:24px;
+                                  -fx-font-weight:bold;-fx-text-fill:#27AE60;"/>
+                </VBox>
+
+                <VBox spacing="7" minWidth="120">
+                    <Button fx:id="generateButton" text="⊕  RECEIPT"
+                            maxWidth="Infinity"
+                            style="-fx-background-color:#2C3E50;-fx-text-fill:#F5C842;
+                                   -fx-font-weight:bold;-fx-font-size:11px;
+                                   -fx-background-radius:7;-fx-padding:10 12 10 12;
+                                   -fx-cursor:hand;"/>
+                    <Button fx:id="resetButton" text="↺  RESET"
+                            maxWidth="Infinity"
+                            style="-fx-background-color:#ECF0F1;-fx-text-fill:#7F8C8D;
+                                   -fx-font-weight:bold;-fx-font-size:11px;
+                                   -fx-background-radius:7;-fx-border-color:#BDC3C7;
+                                   -fx-border-radius:7;-fx-padding:10 12 10 12;
+                                   -fx-cursor:hand;"/>
+                </VBox>
+            </HBox>
+        </StackPane>
+
+
+        <HBox style="-fx-background-color:#ECF0F1;-fx-padding:6 24 6 24;
+                     -fx-border-color:#DCE0E5;-fx-border-width:1 0 0 0;"
+              spacing="8" alignment="CENTER_LEFT">
+            <Label text="●" style="-fx-text-fill:#27AE60;-fx-font-size:10px;"/>
+            <Label fx:id="statusLabel" text="System ready — Select items to begin"
+                   style="-fx-font-size:10px;-fx-text-fill:#7F8C8D;
+                          -fx-font-family:'Courier New';"/>
+        </HBox>
+
+    </VBox>
+
+</HBox>
